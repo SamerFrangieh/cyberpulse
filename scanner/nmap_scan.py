@@ -18,7 +18,9 @@ COMMON_PORTS = {
 
 def run_nmap(target):
     scanner = nmap.PortScanner()
-    scanner.scan(hosts=target, arguments='-T4 -sV -F')  # -sV for service version detection
+    # -sV detects service versions, -F checks the 100 most common ports
+    arguments = '-T4 -sV -F' + (' -6' if ':' in target else '')
+    scanner.scan(hosts=target, arguments=arguments)
     result = []
 
     for host in scanner.all_hosts():
